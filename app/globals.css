@@ -10,14 +10,18 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; color: var(--ink); background: var(--paper); font: 400 1.125rem/1.6 Mukta, 'Nirmala UI', sans-serif; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 400 1.125rem/1.6 Mukta, 'Hind Siliguri', 'Nirmala UI', sans-serif; }
 h1, h2, p, figure, ul, ol { margin: 0; }
-h1, h2 { font-family: 'Rozha One', 'Nirmala UI', serif; font-weight: 400; color: var(--kumkum); text-wrap: balance; }
+h1, h2 { font-family: 'Rozha One', 'Noto Serif Bengali', 'Nirmala UI', serif; font-weight: 400; color: var(--kumkum); text-wrap: balance; }
 h1 { font-size: clamp(2.3rem, 1.5rem + 3vw, 4rem); line-height: 1.05; }
 h1:focus { outline: none; }
 h2 { font-size: 1.75rem; line-height: 1.2; }
 a { color: var(--leaf); }
 :focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+
+/* Hindi, Marathi and Bengali letters have marks above and below, so headings need more room. */
+main:not([lang='en']) h1 { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem); line-height: 1.3; }
+main:not([lang='en']) h2 { line-height: 1.4; }
 
 /* The board is the yellow sheet that holds the chart. */
 .page { min-height: 100vh; }
@@ -27,8 +31,8 @@ a { color: var(--leaf); }
 .kundli { display: block; width: 100%; height: auto; }
 .house { fill: var(--turmeric); stroke: var(--kumkum); stroke-width: 0.9; stroke-linejoin: round; transition: fill 200ms; }
 .house.lit { fill: var(--turmeric-light); }
-.kundli text { text-anchor: middle; font-family: Mukta, sans-serif; fill: var(--ink); }
-.kundli .meaning { font-family: 'Rozha One', serif; font-size: 7px; fill: var(--kumkum); }
+.kundli text { text-anchor: middle; font-family: Mukta, 'Hind Siliguri', sans-serif; fill: var(--ink); }
+.kundli .meaning { font-family: 'Rozha One', 'Noto Serif Bengali', serif; font-size: 7px; fill: var(--kumkum); }
 .kundli .sign-number { font-size: 3.6px; fill: var(--kumkum); }
 .kundli .planets { font-weight: 600; }
 .kundli tspan.lit { fill: var(--kumkum); text-decoration: underline; }
@@ -38,7 +42,7 @@ figcaption summary { cursor: pointer; font-weight: 600; }
 figcaption ol { padding: 0.4rem 0 0; list-style: none; }
 
 .planets-only { width: min(100%, 26rem); border-collapse: collapse; font-size: 1.15rem; }
-.planets-only caption { text-align: left; font: 400 1.75rem/1.2 'Rozha One', serif; color: var(--kumkum); padding-bottom: 0.75rem; }
+.planets-only caption { text-align: left; font: 400 1.75rem/1.3 'Rozha One', 'Noto Serif Bengali', serif; color: var(--kumkum); padding-bottom: 0.75rem; }
 .planets-only th, .planets-only td { text-align: left; padding: 0.4rem 0.5rem; border-top: 2px solid var(--kumkum); }
 .planets-only th { font-weight: 600; }
 .planets-only tr.lit { background: var(--turmeric-light); }
@@ -66,10 +70,15 @@ input:disabled { opacity: 0.45; }
 .place li { padding: 0.55rem 0.75rem; cursor: pointer; }
 .place li[aria-selected='true'] { background: var(--turmeric-light); }
 .error { color: var(--kumkum); font-weight: 600; }
-.primary { justify-self: start; min-height: 3rem; padding: 0.5rem 1.5rem; font: 600 1.125rem/1.2 Mukta, sans-serif; color: #fff; background: var(--leaf); border: 0; border-radius: 0.25rem; cursor: pointer; }
+.primary { justify-self: start; min-height: 3rem; padding: 0.5rem 1.5rem; font: 600 1.125rem/1.3 Mukta, 'Hind Siliguri', sans-serif; color: #fff; background: var(--leaf); border: 0; border-radius: 0.25rem; cursor: pointer; }
 .primary:hover { background: #0f4338; }
 .primary:disabled { opacity: 0.55; cursor: default; }
 .text-button { padding: 0.15rem 0; font: inherit; font-weight: 600; color: var(--leaf); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+
+.languages { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-bottom: 1.5rem; }
+.languages button { min-height: 2.75rem; padding: 0.25rem 0; font: inherit; color: var(--leaf); background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
+.languages button[aria-pressed='true'] { color: var(--kumkum); font-weight: 600; border-bottom-color: var(--turmeric); }
+.download { margin-top: 1.5rem; display: grid; gap: 0.5rem; }
 
 .notes { margin-top: 1.25rem; padding: 0 0 0 1.1rem; display: grid; gap: 0.35rem; }
 .reading, .ask { margin-top: 2.5rem; }

@@ -27,6 +27,7 @@ Where a document and the code disagree, follow the code.
 - A reading on personality, work and relationships. Every line has a **Why?** that names the placement behind it and highlights it on the chart.
 - A question box. AI answers only from the chart and the written rules, and each sentence links to its sources.
 - A shorter reading when the birth time is unknown.
+- The whole app in English, Hindi, Bengali and Marathi, and a PDF download in each.
 - The live app at <https://kundli-explained.vercel.app>, on free plans.
 
 ## 2. What you need
@@ -68,6 +69,9 @@ flowchart LR
 | `lib/places.ts` | Searches the city list, including older names such as Calcutta |
 | `lib/reading/` | The written rules (`texts.ts`) and which ones apply to a chart (`rules.ts`) |
 | `lib/ask/` | Checks the request, writes the instructions, calls the AI and checks its reply |
+| `lib/i18n/` | Every text in the four languages, and how the first language is chosen |
+| `lib/pdf/` | Draws the PDF pages and builds the file |
+| `lib/count.ts` | Counts visits, charts and PDF downloads |
 | `app/` | The page and the `/api/ask` endpoint |
 | `components/` | The form, chart, reading and question box |
 | `public/cities.json` | 25,275 places with coordinates and time zones, made by `npm run cities` |
@@ -146,13 +150,36 @@ The app was built with Claude (Claude Code). The owner brought the idea, chose t
 
 The live app was opened without a login and used to draw a chart. Then the AI was tested with real questions. That took three rounds, described next.
 
+### Step 7: Languages
+
+**Goal:** the same chart and the same rules, in the reader's language.
+
+- `Words` in `lib/i18n/words.ts` lists every text a language needs, so the type check fails if one is missing.
+- A rule keeps the same id in every language. **Why?**, the highlight and the AI's sources all use the id, so they needed no changes.
+- The AI gets the rules already translated, so it can stay close to their wording.
+- The topic filter and the check on sign names now read all four languages. Ordinary word matching doesn't work in Devanagari or Bengali, so `lib/ask/script.ts` does it. Some star names are also everyday words, such as "मूल" for "root", so those count only next to the word for "nakshatra".
+
+### Step 8: PDF download
+
+**Goal:** a file people can keep or forward, made without sending birth details anywhere.
+
+- Common PDF libraries misplace the joined letters and vowel signs of Indian scripts. The browser gets them right, so `lib/pdf/draw.ts` draws each page as a picture and `lib/pdf/file.ts` puts the pictures in a PDF.
+- **The cost:** text in the PDF can't be selected or read aloud by a screen reader. The page itself can.
+
+### Step 9: Counting
+
+**Goal:** know how many people see a chart and how many download it, for free and without tracking anyone.
+
+- Vercel's free plan counts page views but not custom events, so a chart and a PDF are each counted as a page: `/chart/bn` or `/pdf/bn`, for example.
+- See [Reading the numbers](#reading-the-numbers).
+
 ## 6. How AI answers are kept honest
 
 | Layer | What it does | Where |
 | --- | --- | --- |
 | 1. Request check | Accepts only a question and known placements, so nobody can slip in their own rules | `parseRequest` in `lib/ask/ask.ts` |
-| 2. Topic filter | Stops health, money and death questions in English before the AI sees them | `lib/ask/topics.ts` |
-| 3. Instructions | Gives the AI only the rules for this chart, and tells it when to decline. This also covers blocked topics in other languages | `systemPrompt` in `lib/ask/ask.ts` |
+| 2. Topic filter | Stops health, money and death questions in the four languages before the AI sees them | `lib/ask/topics.ts` |
+| 3. Instructions | Gives the AI only the rules for this chart, and tells it when to decline. This also covers blocked topics in other languages, and Hindi typed in English letters | `systemPrompt` in `lib/ask/ask.ts` |
 | 4. Fixed reply format | Every sentence must list its sources | `lib/ask/provider.ts` |
 | 5. Reply check | Hides the whole answer if a sentence has no real source, or names a sign or nakshatra its sources don't mention. Then runs the topic filter again | `checkDraft` in `lib/ask/ask.ts` |
 | 6. Visitor limit | 15 questions in 10 minutes for each visitor | `lib/ask/visitor-limit.ts` |
@@ -192,6 +219,18 @@ After that, every push to `main` deploys automatically.
 | `ASK_MODEL` | No | Replaces the first AI model |
 | `ASK_FALLBACK_MODEL` | No | Replaces the second AI model |
 
+### Reading the numbers
+
+Turn on **Analytics** for the project in Vercel, then deploy. The Analytics page shows:
+
+| Page | What it counts |
+| --- | --- |
+| `/` | The app was opened |
+| `/chart/en`, `/chart/hi`, `/chart/bn`, `/chart/mr` | A chart was drawn, by language |
+| `/pdf/en`, `/pdf/hi`, `/pdf/bn`, `/pdf/mr` | A PDF was made, by language |
+
+**Visitors** is the closest number to people. **Page views** also counts the same person drawing several charts. Some people block counting, so the real numbers are a little higher. The free plan includes 50,000 counts a month, and then pauses counting instead of charging.
+
 **To turn questions off,** remove `GROQ_API_KEY` and deploy again. The question box disappears, and everything else keeps working.
 
 ## 8. Fixing problems
@@ -210,7 +249,9 @@ After that, every push to `main` deploys automatically.
 
 - No astrologer has reviewed the readings.
 - The live check is small: 13 questions about one chart. AI answers can vary each time.
-- Questions in Hindi are understood, but answers are in English. Hindi answers would first need a Hindi topic filter, because layers 2 and 5 read English.
+- No native speaker has reviewed the Hindi, Bengali and Marathi texts.
+- Place names are searched in English letters only.
+- Some apps open links in their own small browser, which can block downloads. The app then suggests Chrome or Safari.
 - The birth date can be estimated from the signs that are sent to the AI. The app says so next to the question box.
 - The visitor limit is kept in memory, so each server copy counts separately.
 - Time zones use today's boundaries. A few places that changed zone may be wrong for older dates.
@@ -226,6 +267,7 @@ After that, every push to `main` deploys automatically.
 | `npm run typecheck` | Checks the types. Run `npm run build` once first |
 | `npm run build` | Builds the app for publishing |
 | `npm start` | Runs the built app |
+| `node scripts/live-check.mjs <address> languages` | Asks 12 questions in Hindi, Bengali and Marathi |
 | `npm run cities` | Makes `public/cities.json` again |
 | `node scripts/live-check.mjs <address>` | Asks a running app 13 questions. Uses your Groq quota |
 | `npm install --no-save swisseph-wasm && node scripts/reference.mjs` | Makes the reference positions again |

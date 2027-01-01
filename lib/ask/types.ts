@@ -1,8 +1,9 @@
 import type { Placements } from '../astro/chart'
+import type { Language } from '../i18n'
 import type { BlockedTopic } from './topics'
 
 export const MAX_QUESTION = 300
-export type AskRequest = { question: string; placements: Placements }
+export type AskRequest = { question: string; language: Language; placements: Placements }
 export type Sentence = { text: string; sources: string[] }
 export type AskReply =
   | { status: 'answered'; sentences: Sentence[] }

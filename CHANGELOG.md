@@ -2,6 +2,12 @@
 
 Changes that people using the app would notice, newest first.
 
+## 0.2.0 (2027-01-01)
+
+- Use the app in Hindi, Bengali or Marathi as well as English, including answers to questions. Add `?lang=hi`, `?lang=bn` or `?lang=mr` to the address to share it in that language.
+- Download your chart and reading as a PDF.
+- The app now counts visits, charts and PDF downloads, without cookies or birth details.
+
 ## 0.1.0 (2027-01-01)
 
 The first public version.

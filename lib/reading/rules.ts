@@ -1,6 +1,7 @@
 import type { Placements } from '../astro/chart'
-import { houseOf, NAKSHATRAS, PLANET_NAMES, PLANETS, SIGNS, type Planet } from '../astro/zodiac'
-import { IN_SEVENTH, IN_TENTH, MERCURY, MOON, NAKSHATRA, RISING, SEVENTH_SIGN, TENTH_SIGN, VENUS } from './texts'
+import { houseOf, PLANETS, type Planet } from '../astro/zodiac'
+import { en } from '../i18n/en'
+import type { Words } from '../i18n/words'
 
 export type Section = 'personality' | 'work' | 'relationships'
 export type Rule = {
@@ -17,53 +18,55 @@ export type Rule = {
   planet: Planet | 'ascendant' | null
 }
 
-/** Every rule that applies to a chart. The same placements always give the same rules. */
-export function rulesFor({ ascendant, planets }: Placements): Rule[] {
+/** Every rule that applies to a chart. The same placements give the same rules, with the same ids, in every language. */
+export function rulesFor({ ascendant, planets }: Placements, words: Words = en): Rule[] {
+  const { placement, reasons, texts, signs } = words
+  const nameOf = (planet: Planet) => words.planets[planet].name
   const rules: Rule[] = []
   const house = (planet: Planet) => {
     const { sign } = planets[planet]
     return ascendant === null || sign === null ? null : houseOf(sign, ascendant)
   }
-  const sign = (planet: Planet, section: Section, texts: string[], reason: string) => {
+  const sign = (planet: Planet, section: Section, lines: string[], reason: string) => {
     const at = planets[planet].sign
     if (at === null) return
-    rules.push({ id: `${planet}-sign`, section, text: texts[at], placement: `${PLANET_NAMES[planet].name} in ${SIGNS[at]}`, reason, house: house(planet), planet })
+    rules.push({ id: `${planet}-sign`, section, text: lines[at], placement: placement.inSign(nameOf(planet), signs[at]), reason, house: house(planet), planet })
   }
 
   if (ascendant !== null) {
     rules.push({
-      id: 'rising-sign', section: 'personality', text: RISING[ascendant], placement: `${SIGNS[ascendant]} rising`, house: 1, planet: 'ascendant',
-      reason: 'The rising sign was on the eastern horizon when you were born. Tradition links it with your manner and how you approach life.',
+      id: 'rising-sign', section: 'personality', text: texts.RISING[ascendant], placement: placement.rising(signs[ascendant]), house: 1, planet: 'ascendant',
+      reason: reasons.rising,
     })
   }
-  sign('moon', 'personality', MOON, 'In Vedic astrology the Moon stands for the mind and feelings, and its sign is often treated as your main sign.')
+  sign('moon', 'personality', texts.MOON, reasons.moon)
   const star = planets.moon.nakshatra
   if (star !== null) {
     rules.push({
-      id: 'moon-nakshatra', section: 'personality', text: NAKSHATRA[star], placement: `Moon in ${NAKSHATRAS[star]}`, house: house('moon'), planet: 'moon',
-      reason: 'The zodiac is also divided into 27 lunar mansions, the nakshatras. The one holding your Moon is your birth star.',
+      id: 'moon-nakshatra', section: 'personality', text: texts.NAKSHATRA[star], placement: placement.moonIn(words.nakshatras[star]), house: house('moon'), planet: 'moon',
+      reason: reasons.nakshatra,
     })
   }
 
-  sign('mercury', 'work', MERCURY, 'Mercury stands for thinking, speech and skill, so its sign is read for how you learn and communicate.')
-  sign('venus', 'relationships', VENUS, 'Venus stands for affection and attraction, so its sign is read for how you show love.')
+  sign('mercury', 'work', texts.MERCURY, reasons.mercury)
+  sign('venus', 'relationships', texts.VENUS, reasons.venus)
 
   if (ascendant !== null) {
     const houses = [
-      { number: 10, section: 'work', texts: TENTH_SIGN, planets: IN_TENTH, about: 'The 10th house is read for career and public life.' },
-      { number: 7, section: 'relationships', texts: SEVENTH_SIGN, planets: IN_SEVENTH, about: 'The 7th house is read for partnership and marriage.' },
+      { number: 10, section: 'work', bySign: texts.TENTH_SIGN, byPlanet: texts.IN_TENTH },
+      { number: 7, section: 'relationships', bySign: texts.SEVENTH_SIGN, byPlanet: texts.IN_SEVENTH },
     ] as const
-    for (const { number, section, texts, planets: occupants, about } of houses) {
+    for (const { number, section, bySign, byPlanet } of houses) {
       const at = (ascendant + number - 1) % 12
       rules.push({
-        id: `house-${number}-sign`, section, text: texts[at], placement: `${SIGNS[at]} in the ${number}th house`, house: number, planet: null,
-        reason: `${about} The sign there, counted from your rising sign, colours it.`,
+        id: `house-${number}-sign`, section, text: bySign[at], placement: placement.signInHouse(signs[at], number), house: number, planet: null,
+        reason: `${reasons.house[number]} ${reasons.signThere}`,
       })
       for (const planet of PLANETS) {
         if (house(planet) !== number) continue
         rules.push({
-          id: `house-${number}-${planet}`, section, text: occupants[planet], placement: `${PLANET_NAMES[planet].name} in the ${number}th house`, house: number, planet,
-          reason: `${about} A planet placed there is said to shape it directly.`,
+          id: `house-${number}-${planet}`, section, text: byPlanet[planet], placement: placement.planetInHouse(nameOf(planet), number), house: number, planet,
+          reason: `${reasons.house[number]} ${reasons.planetThere}`,
         })
       }
     }
@@ -74,17 +77,14 @@ export function rulesFor({ ascendant, planets }: Placements): Rule[] {
 export type Fact = { id: string; text: string }
 
 /** Plain statements of where things are, for questions about the chart itself. */
-export function factsFor({ ascendant, planets }: Placements): Fact[] {
-  const facts: Fact[] = PLANETS.map((planet) => {
-    const { sign } = planets[planet]
-    const { name } = PLANET_NAMES[planet]
-    if (sign === null) return { id: `fact-${planet}`, text: `${name} changed sign that day, so its sign needs a birth time.` }
-    const house = ascendant === null ? '' : `, house ${houseOf(sign, ascendant)}`
-    return { id: `fact-${planet}`, text: `${name} is in ${SIGNS[sign]}${house}.` }
-  })
-  facts.unshift({
-    id: 'fact-ascendant',
-    text: ascendant === null ? 'The rising sign and houses are unknown because there is no birth time.' : `${SIGNS[ascendant]} is rising.`,
-  })
-  return facts
+export function factsFor({ ascendant, planets }: Placements, { facts, planets: names, signs }: Words = en): Fact[] {
+  return [
+    { id: 'fact-ascendant', text: ascendant === null ? facts.noTime : facts.rising(signs[ascendant]) },
+    ...PLANETS.map((planet) => {
+      const { sign } = planets[planet]
+      const { name } = names[planet]
+      const text = sign === null ? facts.unknown(name) : facts.planet(name, signs[sign], ascendant === null ? null : houseOf(sign, ascendant))
+      return { id: `fact-${planet}`, text }
+    }),
+  ]
 }

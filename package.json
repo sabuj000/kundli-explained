@@ -1,6 +1,6 @@
 {
   "name": "kundli-explained",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -12,8 +12,11 @@
     "cities": "node scripts/build-cities.mjs"
   },
   "dependencies": {
+    "@fontsource/hind-siliguri": "^6.0.0",
     "@fontsource/mukta": "^6.0.0",
+    "@fontsource/noto-serif-bengali": "^6.0.1",
     "@fontsource/rozha-one": "^6.0.0",
+    "@vercel/analytics": "^2.0.1",
     "astronomy-engine": "^2.1.19",
     "next": "^16.5.3",
     "react": "^19.3.1",

@@ -5,6 +5,7 @@ Thank you for helping. Small fixes to the readings are as useful as code. By con
 ## Before you start
 
 - To change what a reading says, see the [readings guide](docs/READINGS.md).
+- To correct a translation, edit `lib/i18n/hi.ts`, `bn.ts` or `mr.ts`. You don't need to run anything.
 - To understand how the app works, see the [building guide](docs/BUILDING.md).
 
 ## Rules

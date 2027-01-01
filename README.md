@@ -9,6 +9,8 @@ A Vedic birth chart app that shows the reason behind every line of the reading.
 - **Exact chart.** Code calculates the planet positions and rising sign. They match Swiss Ephemeris to within 0.01° on 200 random charts from 1900 to 2026.
 - **Readings you can trace.** Each statement comes from a written rule. Select **Why?** to see the placement behind it on the chart.
 - **Questions with sources.** AI answers only from your chart and the written rules, and the app hides any reply that doesn't cite them. It doesn't answer questions about health, money or death.
+- **Four languages.** The chart, reading and answers are in English, Hindi, Bengali and Marathi.
+- **PDF to keep.** Download the chart and reading, with the reasons, in any of the four languages. It is made on your device.
 - **No birth time?** The app leaves out the rising sign, the houses and anything that changed during the day.
 
 Astrology is a tradition for reflection, not a science.
@@ -37,6 +39,8 @@ Restart the app after adding the key. On Vercel, add `GROQ_API_KEY` as an enviro
 ## Privacy
 
 The chart is calculated in the browser. Birth date, time and place are never sent or saved. When you ask a question, the app sends the question, the rising sign, the planets' signs and the Moon's nakshatra to Groq. Someone could estimate a birth date from those signs, and the app says so next to the question box.
+
+The app counts visits, charts and PDF downloads with [Vercel Web Analytics](https://vercel.com/docs/analytics), without cookies. It sends the language with each count, and nothing about the birth or the chart. One cookie remembers the language you choose.
 
 ## Documentation
 
@@ -70,6 +74,8 @@ node scripts/live-check.mjs http://localhost:3000
 ## Limits
 
 - The readings paraphrase common associations. An astrologer hasn't reviewed them.
+- Claude wrote the Hindi, Bengali and Marathi translations. A native speaker hasn't reviewed them.
+- Birth places must be typed in English letters.
 - Dashas, divisional charts, matchmaking and daily horoscopes aren't included.
 - Time zones come from today's boundaries. A few places that changed zone may be off for older dates.
 

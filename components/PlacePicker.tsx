@@ -2,11 +2,12 @@
 
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import type { Place } from '../lib/astro/chart'
+import type { Words } from '../lib/i18n/words'
 import { indexCities, searchCities } from '../lib/places'
 
 type Index = ReturnType<typeof indexCities>
 
-export function PlacePicker({ onPick }: { onPick: (place: Place | null) => void }) {
+export function PlacePicker({ ui, onPick }: { ui: Words['ui']; onPick: (place: Place | null) => void }) {
   const id = useId()
   const [text, setText] = useState('')
   const [index, setIndex] = useState<Index | null>(null)
@@ -49,16 +50,16 @@ export function PlacePicker({ onPick }: { onPick: (place: Place | null) => void 
   }
 
   const message = failed
-    ? 'The list of places didn’t load. Check your connection and type again.'
+    ? ui.placesFailed
     : open && index && text.trim().length > 1 && !matches.length
-      ? 'No match. Try the nearest larger town. A few kilometres makes little difference.'
+      ? ui.noPlace
       : ''
 
   return (
     <div className="place">
-      <label htmlFor={id}>Birth place</label>
+      <label htmlFor={id}>{ui.place}</label>
       <input
-        id={id} type="text" role="combobox" autoComplete="off" placeholder="Start typing a town or city" value={text}
+        id={id} type="text" role="combobox" autoComplete="off" placeholder={ui.placeHint} value={text}
         aria-expanded={matches.length > 0} aria-controls={`${id}-list`} aria-autocomplete="list"
         aria-activedescendant={matches.length ? `${id}-${active}` : undefined}
         onFocus={load} onBlur={() => setOpen(false)} onKeyDown={onKeyDown}
@@ -70,7 +71,7 @@ export function PlacePicker({ onPick }: { onPick: (place: Place | null) => void 
           onPick(null)
         }}
       />
-      <ul id={`${id}-list`} role="listbox" aria-label="Matching places" hidden={!matches.length}>
+      <ul id={`${id}-list`} role="listbox" aria-label={ui.places} hidden={!matches.length}>
         {matches.map((place, i) => (
           <li
             key={`${place.name}${place.latitude}${place.longitude}`} id={`${id}-${i}`} role="option" aria-selected={i === active}
