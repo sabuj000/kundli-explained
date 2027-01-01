@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. Small fixes to the readings are as useful as code.
+Thank you for helping. Small fixes to the readings are as useful as code. By contributing, you agree that your work is licensed under the [MIT License](LICENSE).
 
 ## Before you start
 

@@ -72,3 +72,7 @@ node scripts/live-check.mjs http://localhost:3000
 - The readings paraphrase common associations. An astrologer hasn't reviewed them.
 - Dashas, divisional charts, matchmaking and daily horoscopes aren't included.
 - Time zones come from today's boundaries. A few places that changed zone may be off for older dates.
+
+## License
+
+The code and the readings are under the [MIT License](LICENSE). The place data in `public/cities.json` comes from GeoNames and stays under CC BY 4.0. See the [credits](CREDITS.md) for everything else.

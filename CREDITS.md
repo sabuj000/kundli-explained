@@ -9,4 +9,4 @@
 | Rozha One and Mukta fonts | The page | [Fontsource](https://fontsource.org) | SIL Open Font License 1.1 |
 | Next.js and React | The app | [Next.js](https://nextjs.org), [React](https://react.dev) | MIT |
 
-The readings, the chart drawing, the icon and the design were made for this project.
+The readings, the chart drawing, the icon and the design were made for this project and are under the [MIT License](LICENSE).
