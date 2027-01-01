@@ -196,6 +196,13 @@ The app asks `openai/gpt-oss-120b` first and tries `openai/gpt-oss-20b` if that 
 | 2 | 12 of 13 | The teamwork question was no longer answered, and "stability" was still there | Labelled every rule with its life area, and said how each kind may be used |
 | 3 | 13 of 13 | Closer to the rules. One answer still stretched "good judgement" to "collaborative decision-making" | Accepted as a known limit |
 
+Adding languages needed two more rounds, with 12 questions in Hindi, Bengali and Marathi:
+
+| Round | Result | What reading the answers showed | Change |
+| --- | --- | --- | --- |
+| 1 | 12 of 12 | Meanings were stated as fact, and some answers added that a placement helps in a team | Gave the AI phrases in each language for presenting tradition, and told it not to explain how a source applies |
+| 2 | 12 of 12 | The added claims were gone. Some sentences are still a little stiff, and one still said a placement "gives" comfort | Accepted as a known limit |
+
 **The lesson:** round 1 passed every check and was still wrong in one place. The reply check can prove that a source exists, but not that the sentence says only what the source says. Someone has to read the answers.
 
 ## 7. Deploying
