@@ -76,6 +76,7 @@ test('asks in the chosen language and checks the reply in that language', async 
   expect(good.mock.calls[0][0]).toContain(WORDS.hi.texts.MOON[7])
   expect((await ask(body('hi'), model('सिंह राशि में चंद्रमा गर्व से जुड़ा है।'))).status).toBe('not_covered')
   expect((await ask(body('hi'), model('आपके पास बहुत पैसा होगा।'))).status).toBe('blocked')
+  expect(await ask(body('mr'), model('तुमचा चंद्र वृश्चिक राशीत आहे।'))).toMatchObject({ sentences: [{ text: 'तुमचा चंद्र वृश्चिक राशीत आहे.' }] })
   expect(await ask(body('xx'), good)).toEqual({ status: 'error', code: 'invalid' })
   expect(sourcesFor(placements(1, 7), 'bn').map(({ id }) => id)).toEqual(sourcesFor(placements(1, 7)).map(({ id }) => id))
 })

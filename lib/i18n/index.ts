@@ -13,6 +13,14 @@ export const OWN_NAMES: Record<Language, string> = { en: 'English', hi: 'हि�
 /** Names and scripts the AI is told to write in. */
 export const ENGLISH_NAMES: Record<Language, string> = { en: 'English', hi: 'Hindi, in Devanagari script', bn: 'Bengali, in Bengali script', mr: 'Marathi, in Devanagari script' }
 
+/** Ways to present a meaning as tradition. The AI states meanings as fact in these languages unless it is shown how not to. */
+export const TRADITION: Record<Language, string> = {
+  en: '"is linked with", "tradition suggests", "you may"',
+  hi: '"परंपरा के अनुसार", "से जुड़ा माना जाता है", "हो सकता है"',
+  bn: '"পরম্পরা অনুযায়ী", "সঙ্গে যুক্ত বলে মনে করা হয়", "হতে পারে"',
+  mr: '"परंपरेनुसार", "याच्याशी जोडले जाते", "असू शकते"',
+}
+
 export const isLanguage = (value: unknown): value is Language => typeof value === 'string' && Object.hasOwn(WORDS, value)
 
 /** The language to open in: a link's choice, then the visitor's last choice, then the browser's first language we have. */
