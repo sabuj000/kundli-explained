@@ -2,6 +2,11 @@
 
 Changes that people using the app would notice, newest first.
 
+## 0.2.1 (2027-01-01)
+
+- Birth place search now finds Malda, Darjeeling, Bhubaneswar, Dehradun and many other towns it missed. It knows older, newer and local names, has many more towns in South Asia, and suggests the closest spelling.
+- Larger places can also be typed in Hindi, Marathi or Bengali letters.
+
 ## 0.2.0 (2027-01-01)
 
 - Use the app in Hindi, Bengali or Marathi as well as English, including answers to questions. Add `?lang=hi`, `?lang=bn` or `?lang=mr` to the address to share it in that language.

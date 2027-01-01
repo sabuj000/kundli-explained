@@ -66,7 +66,7 @@ flowchart LR
 | Folder | What it does |
 | --- | --- |
 | `lib/astro/` | Turns local time into an exact moment, works out planet positions and builds the chart |
-| `lib/places.ts` | Searches the city list, including older names such as Calcutta |
+| `lib/places.ts` | Searches the place list by every name a town has, then by closest spelling |
 | `lib/reading/` | The written rules (`texts.ts`) and which ones apply to a chart (`rules.ts`) |
 | `lib/ask/` | Checks the request, writes the instructions, calls the AI and checks its reply |
 | `lib/i18n/` | Every text in the four languages, and how the first language is chosen |
@@ -74,7 +74,7 @@ flowchart LR
 | `lib/count.ts` | Counts visits, charts and PDF downloads |
 | `app/` | The page and the `/api/ask` endpoint |
 | `components/` | The form, chart, reading and question box |
-| `public/cities.json` | 25,275 places with coordinates and time zones, made by `npm run cities` |
+| `public/cities.json` | 37,588 places with coordinates and time zones, made by `npm run cities` |
 | `scripts/` | Makes the city list and the reference positions, and checks the live AI |
 | `tests/` | Automated tests, which need no AI key |
 
@@ -117,9 +117,10 @@ The app was built with Claude (Claude Code). The owner brought the idea, chose t
 
 **Goal:** find a birth place without sending it to a map service.
 
-- `npm run cities` makes one file with towns of 15,000 people or more. In India it goes down to 3,000.
+- `npm run cities` makes one file with towns of 15,000 people or more. In India, Bangladesh, Nepal, Pakistan and Sri Lanka it goes down to 1,000. The steps are at the top of `scripts/build-cities.mjs`.
 - The browser downloads the whole file when you first use the place field, so the search runs on the device.
-- `OTHER_NAMES` in `lib/places.ts` links older and newer names, such as Bombay and Mumbai.
+- Each town keeps its other names, such as Bombay for Mumbai and মালদা for Malda. `scripts/extra-places.mjs` adds names and towns the data doesn't have.
+- **What went wrong:** the first version used data from 2022 and a short list of older names. A person typed "Malda" and found nothing, because that data only had "Ingrāj Bāzār". A check of 935 town names then showed that 247 found nothing, including Bhubaneswar and Darjeeling. Those names are now a test, in `tests/town-names.txt`.
 
 ### Step 3: Readings
 
@@ -250,14 +251,14 @@ Turn on **Analytics** for the project in Vercel, then deploy. The Analytics page
 | "Your chart and our rules don't cover that" for a fair question | No rule covers it, or the reply check hid the answer | Add a rule, or adjust the instructions, then run the live check |
 | "Clocks went forward at this place that day" | A clock change skipped that local time | Check the birth time |
 | The chart differs from another app | A different ayanamsa, house system or node setting | Compare the settings before assuming a mistake |
-| A birth place isn't listed | The town is below the population limit | Choose the nearest larger town |
+| A birth place isn't listed | The town is small, or the data has another name for it | Choose the nearest larger town. To add it, edit `scripts/extra-places.mjs` and run `npm run cities` |
 
 ## 9. Known limits
 
 - No astrologer has reviewed the readings.
 - The live check is small: 13 questions about one chart. AI answers can vary each time.
 - No native speaker has reviewed the Hindi, Bengali and Marathi texts.
-- Place names are searched in English letters only.
+- Only larger places can be found in Hindi, Marathi or Bengali letters. English letters work for all of them.
 - Some apps open links in their own small browser, which can block downloads. The app then suggests Chrome or Safari.
 - The birth date can be estimated from the signs that are sent to the AI. The app says so next to the question box.
 - The visitor limit is kept in memory, so each server copy counts separately.

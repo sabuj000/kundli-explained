@@ -75,7 +75,7 @@ node scripts/live-check.mjs http://localhost:3000
 
 - The readings paraphrase common associations. An astrologer hasn't reviewed them.
 - Claude wrote the Hindi, Bengali and Marathi translations. A native speaker hasn't reviewed them.
-- Birth places must be typed in English letters.
+- Only larger birth places can be typed in Hindi, Marathi or Bengali letters. English letters work for all of them.
 - Dashas, divisional charts, matchmaking and daily horoscopes aren't included.
 - Time zones come from today's boundaries. A few places that changed zone may be off for older dates.
 
