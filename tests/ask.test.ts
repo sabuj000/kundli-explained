@@ -15,7 +15,7 @@ test('returns an answer whose sources are in the chart', async () => {
   expect(await ask(body('What is my Moon like?'), fake)).toEqual({
     status: 'answered', sentences: [{ text: 'Your Moon in Scorpio suggests strong feelings.', sources: ['moon-sign'] }],
   })
-  expect(fake.mock.calls[0][0]).toContain('[house-7-mars]')
+  expect(fake.mock.calls[0][0]).toContain('[house-7-mars] (relationships) Mars in the 7th house.')
 })
 
 test('hides an answer with no real source or the wrong placement', async () => {
