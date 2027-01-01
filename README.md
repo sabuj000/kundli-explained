@@ -54,6 +54,12 @@ npm run build
 
 The tests use a fake AI provider, so they need no key.
 
+To check real AI answers, ask a running copy of the app 13 set questions. This uses your free Groq quota. Read the answers as well as the result, because the check only compares whether each question was answered, not covered or blocked:
+
+```bash
+node scripts/live-check.mjs http://localhost:3000
+```
+
 ## Limits
 
 - The readings paraphrase common associations. An astrologer hasn't reviewed them.
