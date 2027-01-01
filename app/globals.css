@@ -1,0 +1,96 @@
+:root {
+  --turmeric: #f4b720;
+  --turmeric-light: #ffd768;
+  --kumkum: #a3152c;
+  --ink: #33111c;
+  --leaf: #17594a;
+  --paper: #fff;
+  --soft: #73525c;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 400 1.125rem/1.6 Mukta, 'Nirmala UI', sans-serif; }
+h1, h2, p, figure, ul, ol { margin: 0; }
+h1, h2 { font-family: 'Rozha One', 'Nirmala UI', serif; font-weight: 400; color: var(--kumkum); text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 1.5rem + 3vw, 4rem); line-height: 1.05; }
+h1:focus { outline: none; }
+h2 { font-size: 1.75rem; line-height: 1.2; }
+a { color: var(--leaf); }
+:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+
+/* The board is the yellow sheet that holds the chart. */
+.page { min-height: 100vh; }
+.board { background: var(--turmeric); padding: 1.25rem; display: grid; place-items: center; }
+.board figure { width: min(100%, 15rem); }
+.has-chart .board figure { width: min(100%, 24rem); }
+.kundli { display: block; width: 100%; height: auto; }
+.house { fill: var(--turmeric); stroke: var(--kumkum); stroke-width: 0.9; stroke-linejoin: round; transition: fill 200ms; }
+.house.lit { fill: var(--turmeric-light); }
+.kundli text { text-anchor: middle; font-family: Mukta, sans-serif; fill: var(--ink); }
+.kundli .meaning { font-family: 'Rozha One', serif; font-size: 7px; fill: var(--kumkum); }
+.kundli .sign-number { font-size: 3.6px; fill: var(--kumkum); }
+.kundli .planets { font-weight: 600; }
+.kundli tspan.lit { fill: var(--kumkum); text-decoration: underline; }
+figcaption { margin-top: 1rem; font-size: 1rem; line-height: 1.45; }
+figcaption details { margin-top: 0.5rem; }
+figcaption summary { cursor: pointer; font-weight: 600; }
+figcaption ol { padding: 0.4rem 0 0; list-style: none; }
+
+.planets-only { width: min(100%, 26rem); border-collapse: collapse; font-size: 1.15rem; }
+.planets-only caption { text-align: left; font: 400 1.75rem/1.2 'Rozha One', serif; color: var(--kumkum); padding-bottom: 0.75rem; }
+.planets-only th, .planets-only td { text-align: left; padding: 0.4rem 0.5rem; border-top: 2px solid var(--kumkum); }
+.planets-only th { font-weight: 600; }
+.planets-only tr.lit { background: var(--turmeric-light); }
+
+.words { padding: 2rem 1.25rem 3rem; max-width: 42rem; }
+.lead { margin-top: 1rem; font-size: 1.2rem; }
+.small { font-size: 1rem; line-height: 1.45; color: var(--soft); }
+
+form { margin-top: 1.75rem; display: grid; gap: 1rem; }
+label, .place > label { display: block; font-weight: 600; }
+input:not([type='checkbox']) {
+  display: block; width: 100%; min-width: 0; min-height: 3rem; margin-top: 0.25rem; padding: 0.5rem 0.75rem; font: inherit; font-weight: 400;
+  color: inherit; background: var(--paper); border: 2px solid var(--ink); border-radius: 0.25rem;
+}
+input::placeholder { color: var(--soft); opacity: 1; }
+input:disabled { opacity: 0.45; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1rem; }
+.check { display: flex; align-items: center; gap: 0.6rem; font-weight: 400; min-height: 1.75rem; }
+.check input { width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--leaf); }
+.place { position: relative; }
+.place ul {
+  position: absolute; z-index: 2; top: 5rem; left: 0; right: 0; margin: 0; padding: 0; list-style: none;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 0.25rem;
+}
+.place li { padding: 0.55rem 0.75rem; cursor: pointer; }
+.place li[aria-selected='true'] { background: var(--turmeric-light); }
+.error { color: var(--kumkum); font-weight: 600; }
+.primary { justify-self: start; min-height: 3rem; padding: 0.5rem 1.5rem; font: 600 1.125rem/1.2 Mukta, sans-serif; color: #fff; background: var(--leaf); border: 0; border-radius: 0.25rem; cursor: pointer; }
+.primary:hover { background: #0f4338; }
+.primary:disabled { opacity: 0.55; cursor: default; }
+.text-button { padding: 0.15rem 0; font: inherit; font-weight: 600; color: var(--leaf); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+
+.notes { margin-top: 1.25rem; padding: 0 0 0 1.1rem; display: grid; gap: 0.35rem; }
+.reading, .ask { margin-top: 2.5rem; }
+.line { margin-top: 0.9rem; }
+.why { margin-top: 0.4rem; padding: 0.7rem 0.9rem; background: var(--turmeric-light); border-radius: 0.25rem; font-size: 1.05rem; line-height: 1.5; }
+.ask form { margin-top: 1rem; }
+.answer { margin: 1.5rem 0; display: grid; gap: 0.75rem; }
+.asked { font-weight: 600; }
+.source { display: inline-block; margin-right: 0.35rem; padding: 0 0.5rem; font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--turmeric-light); border: 0; border-radius: 0.25rem; }
+button.source { cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+.ask .small { margin-top: 1rem; }
+footer { margin-top: 3.5rem; display: grid; gap: 0.5rem; font-size: 1rem; line-height: 1.45; color: var(--soft); }
+
+@media (min-width: 60rem) {
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .board { position: sticky; top: 0; height: 100vh; padding: 2rem; overflow: auto; }
+  .board figure { width: min(100%, 78vh); }
+  .has-chart .board figure { width: min(100%, 68vh); }
+  .words { padding: clamp(2.5rem, 9vh, 6rem) clamp(2rem, 5vw, 5rem) 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

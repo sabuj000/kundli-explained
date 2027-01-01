@@ -1,0 +1,30 @@
+{
+  "name": "kundli-explained",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "cities": "node scripts/build-cities.mjs"
+  },
+  "dependencies": {
+    "@fontsource/mukta": "^6.0.0",
+    "@fontsource/rozha-one": "^6.0.0",
+    "astronomy-engine": "^2.1.19",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "all-the-cities": "^3.1.0",
+    "typescript": "^5.9.3",
+    "tz-lookup": "^6.1.25",
+    "vitest": "^5.1.2"
+  }
+}
