@@ -16,3 +16,5 @@
 - "Cancer" the sign must not trip the health filter.
 - A forged request must not add its own rules or instructions as sources.
 - A model reply that cites nothing, or cites a source that isn't in the chart: don't show it.
+
+All six tasks are done. For what changed during the build, see the [building guide](BUILDING.md#5-the-steps-in-order).
