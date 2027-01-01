@@ -49,6 +49,8 @@ figcaption ol { padding: 0.4rem 0 0; list-style: none; }
 
 .words { padding: 2rem 1.25rem 3rem; max-width: 42rem; }
 .lead { margin-top: 1rem; font-size: 1.2rem; }
+.date-check { margin-top: -0.5rem; }
+.date-check strong { color: var(--ink); }
 .small { font-size: 1rem; line-height: 1.45; color: var(--soft); }
 
 form { margin-top: 1.75rem; display: grid; gap: 1rem; }

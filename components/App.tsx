@@ -71,7 +71,7 @@ export function App({ canAsk, initialLanguage }: { canAsk: boolean; initialLangu
           <>
             <h1>{ui.headline}</h1>
             <p className="lead">{ui.intro}</p>
-            <BirthForm ui={ui} onChart={show} />
+            <BirthForm language={language} ui={ui} onChart={show} />
           </>
         ) : (
           <>

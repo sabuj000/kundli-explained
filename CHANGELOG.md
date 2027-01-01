@@ -2,6 +2,10 @@
 
 Changes that people using the app would notice, newest first.
 
+## 0.2.2 (2027-01-01)
+
+- The form now repeats the birth date in words and as DD/MM/YYYY, because some devices show the month first.
+
 ## 0.2.1 (2027-01-01)
 
 - Birth place search now finds Malda, Darjeeling, Bhubaneswar, Dehradun and many other towns it missed. It knows older, newer and local names, has many more towns in South Asia, and suggests the closest spelling.

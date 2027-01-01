@@ -48,6 +48,8 @@ export type Words = {
     headline: string
     intro: string
     date: string
+    dateHint: string
+    yourDate: string
     time: string
     unknownTime: string
     place: string

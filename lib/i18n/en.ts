@@ -34,6 +34,8 @@ export const en: Words = {
     headline: 'Your kundli, with the reasons left in',
     intro: 'Enter your birth details to see your Vedic birth chart. Every line of the reading shows which part of the chart it comes from.',
     date: 'Birth date',
+    dateHint: 'Your device may ask for the month first. Your date will appear here so you can check it.',
+    yourDate: 'Your birth date',
     time: 'Birth time',
     unknownTime: 'I don’t know the time',
     place: 'Birth place',

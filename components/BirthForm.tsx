@@ -2,10 +2,11 @@
 
 import { useState, type FormEvent } from 'react'
 import { buildChart, type Birth, type BirthError, type Chart, type Place } from '../lib/astro/chart'
+import { formatDate, type Language } from '../lib/i18n'
 import type { Words } from '../lib/i18n/words'
 import { PlacePicker } from './PlacePicker'
 
-export function BirthForm({ ui, onChart }: { ui: Words['ui']; onChart: (birth: Birth, chart: Chart) => void }) {
+export function BirthForm({ language, ui, onChart }: { language: Language; ui: Words['ui']; onChart: (birth: Birth, chart: Chart) => void }) {
   const [date, setDate] = useState('')
   const [time, setTime] = useState('')
   const [unknown, setUnknown] = useState(false)
@@ -29,13 +30,17 @@ export function BirthForm({ ui, onChart }: { ui: Words['ui']; onChart: (birth: B
       <div className="pair">
         <label>
           {ui.date}
-          <input type="date" min="1900-01-01" value={date} onChange={(e) => setDate(e.target.value)} />
+          <input type="date" min="1900-01-01" aria-describedby="date-check" value={date} onChange={(e) => setDate(e.target.value)} />
         </label>
         <label>
           {ui.time}
           <input type="time" value={unknown ? '' : time} disabled={unknown} onChange={(e) => setTime(e.target.value)} />
         </label>
       </div>
+      {/* The browser decides whether its date box shows the day or the month first, so the date is repeated in words. */}
+      <p className="small date-check" id="date-check" role="status">
+        {date >= '1900' ? <>{ui.yourDate}: <strong>{formatDate(date, language)}</strong> (DD/MM/YYYY: {date.split('-').reverse().join('/')})</> : ui.dateHint}
+      </p>
       <label className="check">
         <input type="checkbox" checked={unknown} onChange={(e) => setUnknown(e.target.checked)} />
         {ui.unknownTime}
